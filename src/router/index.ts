@@ -15,7 +15,7 @@ const router = createRouter({
       path: '/cv',
       name: 'cv',
       component: () => import('@/views/CVView.vue'), // lazy load (only if visited)
-      meta: { pageName: 'CV' }
+      meta: { pageName: 'cv' }
     },
     {
       path: '/experiences',

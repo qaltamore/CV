@@ -15,7 +15,7 @@ export const useAudioStore = defineStore('audio', () => {
   }
 
   const playAudio = (loop: boolean = true): void => {
-    playingAudio.volume = 0.5
+    playingAudio.volume = 0.1
     playingAudio.play().catch((err) => {
       console.warn('Audio didn\'t play : ', err)
     })
