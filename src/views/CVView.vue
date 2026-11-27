@@ -62,18 +62,17 @@ import CvCoordinates from '@/components/cv/CvCoordinates.vue'
   justify-content: space-between;
   gap: dvw(30px);
 
-  @include breakpoint('mob') {
-    padding: mvh(20px) mvw(14px);
-
+  @include breakpoint('mob-tab') {
     flex-direction: column;
     gap: 0;
   }
 
-  @include breakpoint('tab') {
-    padding: tvh(20px) tvw(14px);
+  @include breakpoint('mob') {
+    padding: mvh(20px) mvw(14px);
+  }
 
-    flex-direction: column;
-    gap: 0;
+  @include breakpoint('tab') {
+    padding: tvh(32px) tvw(28px);
   }
 
   &__buttons-wrapper {
@@ -82,12 +81,8 @@ import CvCoordinates from '@/components/cv/CvCoordinates.vue'
     align-items: center;
     gap: 18px;
 
-    @include breakpoint('mob') {
-      gap: mvw(12px);
-    }
-
-    @include breakpoint('tab') {
-      gap: tvw(12px);
+    @include breakpoint('mob-tab') {
+      gap: mtvw(12px);
     }
   }
 
@@ -100,24 +95,16 @@ import CvCoordinates from '@/components/cv/CvCoordinates.vue'
 
     color: $red-dark;
 
-    @include breakpoint('mob') {
-      padding: mvh(12px) mvw(16px);
-    }
-
-    @include breakpoint('tab') {
-      padding: tvh(12px) tvw(16px);
+    @include breakpoint('mob-tab') {
+      padding: mtvh(12px) mtvw(16px);
     }
 
     &--secondary {
       padding: dvh(9px) dvw(24px);
       font-weight: bold;
 
-      @include breakpoint('mob') {
-        padding: mvh(5px) mvw(10px);
-      }
-
-      @include breakpoint('tab') {
-        padding: tvh(5px) tvw(10px);
+      @include breakpoint('mob-tab') {
+        padding: mtvh(5px) mtvw(10px);
       }
     }
   }

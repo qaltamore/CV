@@ -22,12 +22,8 @@
   & p:not(:last-child) {
     margin-bottom: drem(16px);
 
-    @include breakpoint('mob') {
-      margin-bottom: mvh(16px);
-    }
-
-    @include breakpoint('tab') {
-      margin-bottom: tvh(16px);
+    @include breakpoint('mob-tab') {
+      margin-bottom: mtvh(14px);
     }
   }
 }

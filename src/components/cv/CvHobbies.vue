@@ -23,6 +23,7 @@
 
   & ul {
     @include cv-list;
+    margin-bottom: 2%;
   }
 }
 </style>

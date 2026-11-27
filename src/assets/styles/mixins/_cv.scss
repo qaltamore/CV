@@ -10,28 +10,18 @@
   margin-bottom: drem(18px);
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
 
-  @include breakpoint('mob') {
+  @include breakpoint('mob-tab') {
     width: 100%;
-    padding: mvw(18px);
-    margin-bottom: mvh(18px);
-  }
-
-  @include breakpoint('tab') {
-    width: 100%;
-    padding: tvw(18px);
-    margin-bottom: tvh(18px);
+    padding: mtvw(18px);
+    margin-bottom: mtvh(18px);
   }
 }
 
 @mixin cv-title {
   margin-bottom: drem(18px);
 
-  @include breakpoint('mob') {
-    margin-bottom: mvh(16px);
-  }
-
-  @include breakpoint('tab') {
-    margin-bottom: tvh(16px);
+  @include breakpoint('mob-tab') {
+    margin-bottom: mtvh(16px);
   }
 }
 
@@ -39,11 +29,7 @@
   list-style-type: disc;
   padding-left: 2em;
 
-  @include breakpoint('mob') {
-    padding-left: mvw(28px);
-  }
-
-  @include breakpoint('tab') {
-    padding-left: tvw(28px);
+  @include breakpoint('mob-tab') {
+    padding-left: mtvw(28px);
   }
 }

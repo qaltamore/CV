@@ -30,14 +30,9 @@ import AppImage from '@/components/AppImage.vue'
     display: flex;
     align-items: center;
 
-    @include breakpoint('mob') {
-      height: mvh(38px);
-      margin-top: mvh(8px);
-    }
-
-    @include breakpoint('tab') {
-      height: tvh(38px);
-      margin-top: tvh(8px);
+    @include breakpoint('mob-tab') {
+      height: mtvh(38px);
+      margin-top: mtvh(8px);
     }
 
     &:first-of-type {
@@ -47,12 +42,8 @@ import AppImage from '@/components/AppImage.vue'
     &__icon {
       margin-right: drem(14px);
 
-      @include breakpoint('mob') {
-        margin-right: mvw(14px);
-      }
-
-      @include breakpoint('tab') {
-        margin-right: tvw(14px);
+      @include breakpoint('mob-tab') {
+        margin-right: mtvw(14px);
       }
     }
   }

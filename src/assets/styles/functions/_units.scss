@@ -1,4 +1,5 @@
 @use 'sass:math';
+@use '../mixins/breakpoints';
 
 $mobile-base-width: 360px;
 $mobile-base-height: 640px;
@@ -47,6 +48,28 @@ $desktop-base-height: 900px;
 // mobile viewport height
 @function tvh($size) {
   @return dpx($size, $tablet-base-height, 100dvh, 'min');
+}
+
+// --- MOBILE & TABLET --- //
+
+// width viewport
+@function mtvw($size) {
+  @if breakpoints.$current-breakpoint == 'mob' {
+    @return mvw($size);
+  } @else if breakpoints.$current-breakpoint == 'tab' {
+    @return tvw($size);
+  }
+  @error "mtvw() should be used with breakpoint('mob-tab')";
+}
+
+// height viewport
+@function mtvh($size) {
+  @if breakpoints.$current-breakpoint == 'mob' {
+    @return mvh($size);
+  } @else if breakpoints.$current-breakpoint == 'tab' {
+    @return tvh($size);
+  }
+  @error "mtvh() should be used with breakpoint('mob-tab')";
 }
 
 // --- DESKTOP --- //

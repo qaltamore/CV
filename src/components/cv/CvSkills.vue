@@ -31,14 +31,9 @@
     margin-top: drem(10px);
     margin-bottom: drem(6px);
 
-    @include breakpoint('mob') {
-      margin-top: mvh(16px);
-      margin-bottom: mvh(2px);
-    }
-
-    @include breakpoint('tab') {
-      margin-top: tvh(16px);
-      margin-bottom: tvh(2px);
+    @include breakpoint('mob-tab') {
+      margin-top: mtvh(16px);
+      margin-bottom: mtvh(2px);
     }
 
     &:first-of-type {
