@@ -98,6 +98,13 @@ import AppImage from '@/components/AppImage.vue'
     gap: 0;
   }
 
+  @include breakpoint('tab') {
+    padding: tvh(20px) tvw(14px);
+
+    flex-direction: column;
+    gap: 0;
+  }
+
   // CONTAINERS
   &__container {
     width: dvw(330px);
@@ -114,11 +121,21 @@ import AppImage from '@/components/AppImage.vue'
       margin-bottom: mvh(18px);
     }
 
+    @include breakpoint('tab') {
+      width: 100%;
+      padding: tvw(18px);
+      margin-bottom: tvh(18px);
+    }
+
     & p:not(:last-child) {
       margin-bottom: drem(16px);
 
       @include breakpoint('mob') {
         margin-bottom: mvh(2px);
+      }
+
+      @include breakpoint('tab') {
+        margin-bottom: tvh(2px);
       }
     }
 
@@ -128,6 +145,10 @@ import AppImage from '@/components/AppImage.vue'
 
       @include breakpoint('mob') {
         padding-left: mvw(28px);
+      }
+
+      @include breakpoint('tab') {
+        padding-left: tvw(28px);
       }
     }
   }
@@ -139,6 +160,10 @@ import AppImage from '@/components/AppImage.vue'
     @include breakpoint('mob') {
       margin-bottom: mvh(16px);
     }
+
+    @include breakpoint('tab') {
+      margin-bottom: tvh(16px);
+    }
   }
 
   &__section-subtitle {
@@ -148,6 +173,11 @@ import AppImage from '@/components/AppImage.vue'
     @include breakpoint('mob') {
       margin-top: mvh(16px);
       margin-bottom: mvh(2px);
+    }
+
+    @include breakpoint('tab') {
+      margin-top: tvh(16px);
+      margin-bottom: tvh(2px);
     }
 
     &:first-of-type {
@@ -164,6 +194,10 @@ import AppImage from '@/components/AppImage.vue'
     @include breakpoint('mob') {
       gap: mvw(12px);
     }
+
+    @include breakpoint('tab') {
+      gap: tvw(12px);
+    }
   }
 
   &__button {
@@ -179,12 +213,20 @@ import AppImage from '@/components/AppImage.vue'
       padding: mvh(12px) mvw(16px);
     }
 
+    @include breakpoint('tab') {
+      padding: tvh(12px) tvw(16px);
+    }
+
     &--secondary {
       padding: dvh(9px) dvw(24px);
       font-weight: bold;
 
       @include breakpoint('mob') {
         padding: mvh(5px) mvw(10px);
+      }
+
+      @include breakpoint('tab') {
+        padding: tvh(5px) tvw(10px);
       }
     }
   }
@@ -194,6 +236,10 @@ import AppImage from '@/components/AppImage.vue'
 
     @include breakpoint('mob') {
       margin: mvh(120px) 0 mvh(80px);
+    }
+
+    @include breakpoint('tab') {
+      margin: tvh(40px) 0;
     }
   }
 
@@ -208,7 +254,7 @@ import AppImage from '@/components/AppImage.vue'
 
   /** LEFT COLUMN **/
   &__left-col {
-    @include breakpoint('mob') {
+    @include breakpoint('mob-tab') {
       order: 2;
     }
   }
@@ -219,14 +265,14 @@ import AppImage from '@/components/AppImage.vue'
     flex-direction: column;
     align-items: center;
 
-    @include breakpoint('mob') {
+    @include breakpoint('mob-tab') {
       order: 1;
     }
   }
 
   /** RIGHT COLUMN **/
   &__right-col {
-    @include breakpoint('mob') {
+    @include breakpoint('mob-tab') {
       order: 3;
       display: flex;
       flex-direction: column-reverse;
@@ -246,6 +292,11 @@ import AppImage from '@/components/AppImage.vue'
       margin-top: mvh(8px);
     }
 
+    @include breakpoint('tab') {
+      height: tvh(38px);
+      margin-top: tvh(8px);
+    }
+
     &:first-of-type {
       margin-top: 0;
     }
@@ -255,6 +306,10 @@ import AppImage from '@/components/AppImage.vue'
 
       @include breakpoint('mob') {
         margin-right: mvw(14px);
+      }
+
+      @include breakpoint('tab') {
+        margin-right: tvw(14px);
       }
     }
   }

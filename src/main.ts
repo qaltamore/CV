@@ -1,4 +1,6 @@
-import '@styles/main.scss';
+console.info('Build :', __BUILD_DATE__)
+
+import '@styles/main.scss'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

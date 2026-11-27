@@ -26,7 +26,7 @@ const updateEnv = (): void => {
 }
 
 // is Mobile matching ?
-const mobileQuery: MediaQueryList = window.matchMedia('(max-width: 768px)')
+const mobileQuery: MediaQueryList = window.matchMedia('(max-width: 767px)')
 const desktopQuery: MediaQueryList = window.matchMedia('(min-width: 1024px)')
 
 // Init
