@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import AppImage from '@/components/AppImage.vue'
 import CvHobbies from '@/components/cv/CvHobbies.vue'
 import CvSkills from '@/components/cv/CvSkills.vue'
 import CvProfile from '@/components/cv/CvProfile.vue'
 import CvCoordinates from '@/components/cv/CvCoordinates.vue'
+import CvBook from '@/components/cv/CvBook.vue'
 </script>
 
 <!-- HTML -->
@@ -32,9 +32,7 @@ import CvCoordinates from '@/components/cv/CvCoordinates.vue'
       </div>
 
       <!-- Book -->
-      <div class="cv__book-wrapper">
-        <AppImage src="book.png" alt="image livre" class="cv__img-book" />
-      </div>
+      <CvBook />
     </div>
 
     <!-- RIGHT COL : Coordinates and Skills (and CvHobbies when mobile) -->
@@ -106,27 +104,6 @@ import CvCoordinates from '@/components/cv/CvCoordinates.vue'
       @include breakpoint('mob-tab') {
         padding: mtvh(5px) mtvw(10px);
       }
-    }
-  }
-
-  &__book-wrapper {
-    margin-top: dvh(70px);
-
-    @include breakpoint('mob') {
-      margin: mvh(120px) 0 mvh(80px);
-    }
-
-    @include breakpoint('tab') {
-      margin: tvh(40px) 0;
-    }
-  }
-
-  &__img-book {
-    filter: drop-shadow(0px 10px 5px rgba(0, 0, 0, 0.25));
-
-    @include breakpoint('mob') {
-      transform-origin: left center;
-      transform: scale(1.9);
     }
   }
 

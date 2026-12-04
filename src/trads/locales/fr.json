@@ -35,7 +35,7 @@
         },
         {
           "label": "Site",
-          "hours": "17h"
+          "hours": "19h"
         },
         {
           "label": "Animations",
@@ -111,6 +111,48 @@
           "Figma"
         ]
       }
-    }
+    },
+    "experiences": [
+      {
+        "title": "Responsable d'équipe Développement",
+        "type": "CDI",
+        "compagny": "Veepee",
+        "details": "Lead Tech et Manager de deux équipes de développement. Garant de la qualité de code (code reviews, architecture), amélioration de la base code, résolution de problèmes, optimisation des process et mentorat de 9 développeurs.",
+        "technos": "Vue.js, Typescript, SCSS, Git, Figma",
+        "dates": "2024 - 2026"
+      },
+      {
+        "title": "Développeur Web",
+        "type": "CDI",
+        "compagny": "Veepee",
+        "details": "Optimisation des temps de production (de 7-10 jours à 3-5). Gestion simultanée de plusieurs opérations à forte vélocité. Référent technique et amélioration continue de la base code.\n+ mission de 6 mois de Tech Lead sur la fin.",
+        "technos": "Vue.js, SCSS, Git",
+        "dates": "2022 - 2024"
+      },
+      {
+        "title": "Développeur Web",
+        "type": "CDI",
+        "compagny": "Extia (mission chez Veepee)",
+        "details": "Réalisation de single pages de branding pour nos marques partenaires. Migration technique de la code base Twig vers Vue.",
+        "technos": "Twig, Vue.js, SCSS, Git",
+        "dates": "2019 - 2022"
+      },
+      {
+        "title": "Développeur Web",
+        "type": "Alternant",
+        "compagny": "CapGemini (mission chez EDF)",
+        "details": "Prestataire chez EDF pour leur site dédié aux particuliers.",
+        "technos": "AEM, Angular.js, Java, Git, Méthodo Agile (SCRUM)",
+        "dates": "2017 - 2019"
+      },
+      {
+        "title": "Développeur FullStack",
+        "type": "Alternant",
+        "compagny": "Ministère de l’Éducation Nationale, de l’Enseignement Supérieur et de la Recherche",
+        "details": "Conception et déploiement d'applications web internes pour moderniser les outils des agents du MENESR.",
+        "technos": "HTML, CSS, Javascript, PHP, SQL, MySQL",
+        "dates": "2015 - 2017"
+      }
+    ]
   }
 }
