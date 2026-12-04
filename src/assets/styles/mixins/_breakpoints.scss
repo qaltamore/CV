@@ -4,7 +4,8 @@ $breakpoints: (
   'tab': 768px, // tablet portrait
   'tab-land': 1024px, // tablet landscape (use dvh for fonts)
   'tiny-laptop': 1280px, // tiny laptop (use drem for fonts)
-  'desk': 1366px // laptop and better (use drem for fonts)
+  'laptop': 1366px, // laptop (use drem for fonts)
+  'desk': 1920px // desktop and better (use drem for fonts)
 );
 
 $current-breakpoint: null;
@@ -32,7 +33,17 @@ $current-breakpoint: null;
     }
   }
   @else if ($breakpoint == 'tiny-laptop') {
-    @media (min-width: map.get($breakpoints, 'tiny-laptop')) and (max-width: map.get($breakpoints, 'desk') - 1px) {
+    @media (min-width: map.get($breakpoints, 'tiny-laptop')) and (max-width: map.get($breakpoints, 'laptop') - 1px) {
+      @content;
+    }
+  }
+  @else if ($breakpoint == 'laptop') {
+    @media (min-width: map.get($breakpoints, 'laptop')) and (max-width: map.get($breakpoints, 'desk') - 1px) {
+      @content;
+    }
+  }
+  @else if ($breakpoint == 'b-desk') { // all laptops before 'desk'
+    @media (min-width: map.get($breakpoints, 'tab-land')) and (max-width: map.get($breakpoints, 'desk') - 1px) {
       @content;
     }
   }

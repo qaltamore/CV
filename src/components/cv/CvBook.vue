@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import env from '@/utils/detectEnv.ts'
 import AppImage from '@/components/AppImage.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import type { Swiper as SwiperType } from 'swiper/types'
@@ -12,6 +13,10 @@ const paginationIndex = ref(0)
 const experiences = computed(() => {
   const list = tm('cv.experiences')
   return Array.isArray(list) ? list : []
+})
+
+const getSpaceBetweenSlides = computed(() => {
+  return env.isDesk ? window.innerWidth / 24 : 100
 })
 
 const onSlideChange = (swiper: SwiperType): void => {
@@ -36,8 +41,8 @@ const onSlideChange = (swiper: SwiperType): void => {
     <!-- Experiences Slider -->
     <swiper
       class="cv-book__swiper"
-      :slides-per-view="1"
-      :space-between="100"
+      :slides-per-view="$env.isMob ? 1 : 2"
+      :space-between="getSpaceBetweenSlides"
       @slide-change="onSlideChange"
     >
       <swiper-slide v-for="(experience, eIndex) in experiences" :key="`slide-${eIndex}`" class="cv-book__experience">
@@ -59,7 +64,8 @@ $bullet-color: #fff;
 .cv-book {
   position: relative;
   width: 100%;
-  height: dvh(400px);
+  height: dvw(500px);
+  margin-top: dvh(32px);
 
   @include breakpoint('mob') {
     height: mvw(534px);
@@ -67,7 +73,8 @@ $bullet-color: #fff;
   }
 
   @include breakpoint('tab') {
-    height: tvh(400px);
+    height: tvh(640px);
+    margin-top: tvh(32px);
   }
 
   &__pagination {
@@ -76,6 +83,14 @@ $bullet-color: #fff;
     justify-content: center;
     align-items: center;
     gap: 8px;
+
+    @include breakpoint('desk') {
+      margin-bottom: dvw(20px);
+    }
+
+    @include breakpoint('tab') {
+      margin-bottom: tvw(20px);
+    }
 
     &__item {
       display: flex;
@@ -108,44 +123,122 @@ $bullet-color: #fff;
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -45%);
+    transform: translate(-50%, -40%);
     filter: drop-shadow(0px 10px 5px rgba(0, 0, 0, 0.25));
+    width: dvw(616px);
 
     @include breakpoint('mob') {
       left: 0;
       transform: translateY(-45%);
       width: mvw(660px);
     }
+
+    @include breakpoint('tab') {
+      width: 95vw;
+      transform: translate(-50%, -45%);
+    }
   }
 
   &__swiper {
-    width: 100%;
+    width: dvw(500px);
     height: 90%;
+    padding-top: dvw(60px);
 
-    @include breakpoint('mob') {
-      padding: mvw(48px) mvw(28px) mvw(20px) mvw(56px);
+    @include breakpoint('mob-tab') {
+      width: 100%;
+      padding: mtvw(48px) mtvw(28px) mtvw(20px) mtvw(56px);
+    }
+
+    @include breakpoint('tab') {
+      height: 84%;
     }
   }
 
   &__experience {
     position: relative;
+    padding-left: dvw(4px);
+
+    @include breakpoint('tab-land') {
+      padding-left: dvw(32px);
+    }
+
+    @include breakpoint('tiny-laptop') {
+      padding-left: dvw(14px);
+    }
 
     &__title {
-      @include breakpoint('mob') {
-        font-size: mvw(20px);
+      font-size: 24px;
+
+      @include breakpoint('mob-tab') {
+        font-size: mtvw(20px);
+      }
+
+      @include breakpoint('tab-land') {
+        font-size: dvw(20px);
+      }
+
+      @include breakpoint('tiny-laptop') {
+        font-size: dvw(22px);
+      }
+
+      @include breakpoint('laptop') {
+        font-size: dvw(24px);
       }
     }
 
     &__compagny {
-      @include breakpoint('mob') {
-        font-size: mvw(14px);
-        margin-top: mvw(4px);
+      font-size: 16px;
+      margin-top: dvw(4px);
+
+      @include breakpoint('mob-tab') {
+        font-size: mtvw(14px);
+        margin-top: mtvw(4px);
+      }
+
+      @include breakpoint('tab-land') {
+        font-size: dvw(14px);
+      }
+
+      @include breakpoint('tiny-laptop') {
+        font-size: dvw(15px);
+      }
+
+      @include breakpoint('laptop') {
+        font-size: dvw(16px);
       }
     }
 
     &__details {
-      @include breakpoint('mob') {
-        margin: mvw(20px) 0;
+      margin: dvw(20px) 0;
+
+      @include breakpoint('mob-tab') {
+        margin: mtvw(20px) 0;
+      }
+
+      @include breakpoint('tab-land') {
+        font-size: dvw(14px);
+      }
+
+      @include breakpoint('tiny-laptop') {
+        font-size: dvw(15px);
+      }
+
+      @include breakpoint('laptop') {
+        font-size: dvw(16px);
+      }
+    }
+
+    &__technos {
+      @include breakpoint('tab-land') {
+        font-size: dvw(14px);
+      }
+
+      @include breakpoint('tiny-laptop') {
+        font-size: dvw(15px);
+      }
+
+      @include breakpoint('laptop') {
+        font-size: dvw(16px);
       }
     }
 
@@ -153,6 +246,18 @@ $bullet-color: #fff;
       position: absolute;
       bottom: 0;
       right: 0;
+
+      @include breakpoint('tab-land') {
+        font-size: dvw(14px);
+      }
+
+      @include breakpoint('tiny-laptop') {
+        font-size: dvw(15px);
+      }
+
+      @include breakpoint('laptop') {
+        font-size: dvw(16px);
+      }
     }
   }
 }
