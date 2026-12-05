@@ -13,17 +13,9 @@ h1 {
   line-height: normal;
   transform: translateY(10%);
 
-  @include breakpoint('mob') {
-    font-size: mvw(32px);
-  }
-
-  @include breakpoint('tab') {
-    font-size: tvw(48px);
-  }
-
-  @include breakpoint('tab-land') {
-    font-size: dvh(48px);
-  }
+  @include breakpoint('mob') { font-size: mvw(32px); }
+  @include breakpoint('tab') { font-size: tvw(48px); }
+  @include breakpoint('b-desk') { font-size: dvh(48px); }
 }
 
 h2 {
@@ -32,17 +24,9 @@ h2 {
   font-weight: normal;
   line-height: normal;
 
-  @include breakpoint('mob') {
-    font-size: mvw(28px);
-  }
-
-  @include breakpoint('tab') {
-    font-size: tvw(40px);
-  }
-
-  @include breakpoint('tab-land') {
-    font-size: dvh(40px);
-  }
+  @include breakpoint('mob') { font-size: mvw(28px); }
+  @include breakpoint('tab') { font-size: tvw(40px); }
+  @include breakpoint('b-desk') { font-size: dvh(40px); }
 }
 
 h3 {
@@ -51,17 +35,9 @@ h3 {
   font-weight: normal;
   line-height: normal;
 
-  @include breakpoint('mob') {
-    font-size: mvw(24px);
-  }
-
-  @include breakpoint('tab') {
-    font-size: tvw(32px);
-  }
-
-  @include breakpoint('tab-land') {
-    font-size: dvh(32px);
-  }
+  @include breakpoint('mob') { font-size: mvw(24px); }
+  @include breakpoint('tab') { font-size: tvw(32px); }
+  @include breakpoint('b-desk') { font-size: dvh(32px); }
 }
 
 h4 {
@@ -70,17 +46,9 @@ h4 {
   font-weight: normal;
   line-height: normal;
 
-  @include breakpoint('mob') {
-    font-size: mvw(20px);
-  }
-
-  @include breakpoint('tab') {
-    font-size: tvw(24px);
-  }
-
-  @include breakpoint('tab-land') {
-    font-size: dvh(24px);
-  }
+  @include breakpoint('mob') { font-size: mvw(20px); }
+  @include breakpoint('tab') { font-size: tvw(24px); }
+  @include breakpoint('b-desk') { font-size: dvh(24px); }
 }
 
 p, li {
@@ -88,15 +56,7 @@ p, li {
   font-size: drem(16px);
   line-height: normal;
 
-  @include breakpoint('mob') {
-    font-size: mvw(14px);
-  }
-
-  @include breakpoint('tab') {
-    font-size: tvw(16px);
-  }
-
-  @include breakpoint('tab-land') {
-    font-size: dvh(16px);
-  }
+  @include breakpoint('mob') { font-size: mvw(14px); }
+  @include breakpoint('tab') { font-size: tvw(16px); }
+  @include breakpoint('b-desk') { font-size: dvh(16px); }
 }

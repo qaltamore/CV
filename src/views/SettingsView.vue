@@ -33,9 +33,9 @@ $case-color: #fff;
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   gap: dvw(30px);
+  padding-top: dvh(70px);
 
   @include breakpoint('mob-tab') {
     padding: mtvh(32px) mtvw(20px);
@@ -68,9 +68,14 @@ $case-color: #fff;
 
       transition: background-color .4s ease-in-out;
 
-      @include breakpoint('mob-tab') {
-        width: mtvw(16px);
-        height: mtvw(16px);
+      @include breakpoint('mob') {
+        width: mvw(16px);
+        height: mvw(16px);
+      }
+
+      @include breakpoint('tab') {
+        width: tvw(24px);
+        height: tvw(24px);
       }
 
       &.active {
@@ -101,6 +106,10 @@ $case-color: #fff;
     cursor: pointer;
 
     transition: all .4s ease-in-out;
+
+    @include breakpoint('tab') {
+      padding: tvh(24px) tvw(20px);
+    }
 
     &.active {
       border: 2px solid $case-color;
