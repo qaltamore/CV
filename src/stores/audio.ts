@@ -29,17 +29,17 @@ export const useAudioStore = defineStore('audio', () => {
   }
 
   const upAudio = (): void => {
-    if (playingAudio.volume < 1) {
-      playingAudio.volume += 0.1
-      volume.value = playingAudio.volume
-    }
+    if (playingAudio.volume < 1) setVolume(volume.value + 0.1)
   }
 
-  const lowerAudio = (): void => {
-    if (playingAudio.volume > 0) {
-      playingAudio.volume -= 0.1
-      volume.value = playingAudio.volume
-    }
+  const downAudio = (): void => {
+    if (playingAudio.volume > 0) setVolume(volume.value - 0.1)
+  }
+
+  const setVolume = (value: number): void => {
+    const clamped = Math.min(1, Math.max(0, value)) // between 0 and 1
+    volume.value = Math.round(clamped * 10) / 10 // round 0.1 to avoid 0.9999 and things like that
+    playingAudio.volume = volume.value
   }
 
   const stopAudio = (): void => {
@@ -57,5 +57,5 @@ export const useAudioStore = defineStore('audio', () => {
     return isPlaying.value
   }
 
-  return { changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, lowerAudio, actualSlug }
+  return { changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, downAudio, actualSlug }
 })

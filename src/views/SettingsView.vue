@@ -11,7 +11,7 @@ import { useAudioStore } from '@/stores/audio'
       </div>
 
       <h4 class="settings__cta" @click="useAudioStore().upAudio()">{{ $t('settings.upSound') }}</h4>
-      <h4 class="settings__cta" @click="useAudioStore().lowerAudio()">{{ $t('settings.downSound') }}</h4>
+      <h4 class="settings__cta" @click="useAudioStore().downAudio()">{{ $t('settings.downSound') }}</h4>
     </div>
 
     <h2 class="settings__label" v-html="$t('settings.themeLabel')" />
@@ -35,7 +35,6 @@ $case-color: #fff;
   flex-direction: column;
   align-items: center;
   gap: dvw(30px);
-  padding-top: dvh(70px);
 
   @include breakpoint('mob-tab') {
     padding: mtvh(32px) mtvw(20px);
