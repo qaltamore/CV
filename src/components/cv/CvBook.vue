@@ -5,9 +5,15 @@ import env from '@/utils/detectEnv.ts'
 import AppImage from '@/components/AppImage.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import type { Swiper as SwiperType } from 'swiper/types'
+import { Navigation } from 'swiper/modules'
 import 'swiper/css'
 
 const { tm } = useI18n()
+const modules = [Navigation]
+const navigation = {
+  prevEl: '.cv-book__arrow--prev',
+  nextEl: '.cv-book__arrow--next'
+}
 const paginationIndex = ref(0)
 
 const experiences = computed(() => {
@@ -44,6 +50,8 @@ const onSlideChange = (swiper: SwiperType): void => {
       :slides-per-view="$env.isMob ? 1 : 2"
       :space-between="getSpaceBetweenSlides"
       @slide-change="onSlideChange"
+      :modules="modules"
+      :navigation="navigation"
     >
       <swiper-slide v-for="(experience, eIndex) in experiences" :key="`slide-${eIndex}`" class="cv-book__experience">
         <h2 v-html="experience.title" class="cv-book__experience__title" />
@@ -52,6 +60,11 @@ const onSlideChange = (swiper: SwiperType): void => {
         <p class="cv-book__experience__technos"><strong>Technos :</strong> {{ experience.technos }}</p>
         <p v-html="experience.dates" class="cv-book__experience__dates" />
       </swiper-slide>
+
+      <template #container-end>
+        <AppImage src="arrow.png" class="cv-book__arrow cv-book__arrow--prev" alt="previous slide" />
+        <AppImage src="arrow.png" class="cv-book__arrow cv-book__arrow--next" alt="next slide" />
+      </template>
     </swiper>
   </section>
 </template>
@@ -77,6 +90,7 @@ $bullet-color: #fff;
     margin-top: tvh(32px);
   }
 
+  /** PAGINATION **/
   &__pagination {
     display: flex;
     flex-direction: row;
@@ -119,6 +133,40 @@ $bullet-color: #fff;
     }
   }
 
+  /** NAVIGATION **/
+  &__arrow {
+    position: absolute;
+    bottom: 0;
+    z-index: 10;
+    cursor: pointer;
+    width: dvw(36px);
+
+    @include breakpoint('mob-tab') {
+      bottom: 3.5%;
+      width: mtvw(36px);
+    }
+
+    &--prev {
+      left: 0;
+      transform: scaleX(-1);
+
+      @include breakpoint('mob') { left: 13%; }
+      @include breakpoint('tab') { left: 6%; }
+      @include breakpoint('tab-land') { left: 3%; }
+    }
+    &--next {
+      right: 0;
+
+      @include breakpoint('mob-tab') { right: 5%; }
+    }
+
+    &.swiper-button-disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  /** BOOK **/
   &__img-illustration {
     position: absolute;
     top: 50%;
@@ -139,10 +187,12 @@ $bullet-color: #fff;
     }
   }
 
+  /** SWIPER - Container **/
   &__swiper {
     width: dvw(500px);
     height: 90%;
     padding-top: dvw(60px);
+    padding-bottom: dvw(4px);
 
     @include breakpoint('mob-tab') {
       width: 100%;
@@ -152,38 +202,27 @@ $bullet-color: #fff;
     @include breakpoint('tab') {
       height: 84%;
     }
+
+    @include breakpoint('tab-land') { width: dvw(550px); }
+    @include breakpoint('tiny-laptop') { width: dvw(530px); }
+    @include breakpoint('laptop') { width: dvw(520px); }
   }
 
+  /** SWIPER - Slide **/
   &__experience {
     position: relative;
     padding-left: dvw(4px);
 
-    @include breakpoint('tab-land') {
-      padding-left: dvw(32px);
-    }
-
-    @include breakpoint('tiny-laptop') {
-      padding-left: dvw(14px);
-    }
+    @include breakpoint('tab-land') { padding-left: dvw(32px); }
+    @include breakpoint('tiny-laptop') { padding-left: dvw(14px); }
 
     &__title {
       font-size: 24px;
 
-      @include breakpoint('mob-tab') {
-        font-size: mtvw(20px);
-      }
-
-      @include breakpoint('tab-land') {
-        font-size: dvw(20px);
-      }
-
-      @include breakpoint('tiny-laptop') {
-        font-size: dvw(22px);
-      }
-
-      @include breakpoint('laptop') {
-        font-size: dvw(24px);
-      }
+      @include breakpoint('mob-tab') { font-size: mtvw(20px); }
+      @include breakpoint('tab-land') { font-size: dvw(20px); }
+      @include breakpoint('tiny-laptop') { font-size: dvw(22px); }
+      @include breakpoint('laptop') { font-size: dvw(24px); }
     }
 
     &__compagny {
@@ -195,69 +234,35 @@ $bullet-color: #fff;
         margin-top: mtvw(4px);
       }
 
-      @include breakpoint('tab-land') {
-        font-size: dvw(14px);
-      }
-
-      @include breakpoint('tiny-laptop') {
-        font-size: dvw(15px);
-      }
-
-      @include breakpoint('laptop') {
-        font-size: dvw(16px);
-      }
+      @include breakpoint('tab-land') { font-size: dvw(14px); }
+      @include breakpoint('tiny-laptop') { font-size: dvw(15px); }
+      @include breakpoint('laptop') { font-size: dvw(16px); }
     }
 
     &__details {
       margin: dvw(20px) 0;
 
-      @include breakpoint('mob-tab') {
-        margin: mtvw(20px) 0;
-      }
-
-      @include breakpoint('tab-land') {
-        font-size: dvw(14px);
-      }
-
-      @include breakpoint('tiny-laptop') {
-        font-size: dvw(15px);
-      }
-
-      @include breakpoint('laptop') {
-        font-size: dvw(16px);
-      }
+      @include breakpoint('mob-tab') { margin: mtvw(20px) 0; }
+      @include breakpoint('tab-land') { font-size: dvw(14px); }
+      @include breakpoint('tiny-laptop') { font-size: dvw(15px); }
+      @include breakpoint('laptop') { font-size: dvw(16px); }
     }
 
     &__technos {
-      @include breakpoint('tab-land') {
-        font-size: dvw(14px);
-      }
-
-      @include breakpoint('tiny-laptop') {
-        font-size: dvw(15px);
-      }
-
-      @include breakpoint('laptop') {
-        font-size: dvw(16px);
-      }
+      @include breakpoint('tab-land') { font-size: dvw(14px); }
+      @include breakpoint('tiny-laptop') { font-size: dvw(15px); }
+      @include breakpoint('laptop') { font-size: dvw(16px); }
     }
 
     &__dates {
       position: absolute;
       bottom: 0;
-      right: 0;
+      left: 50%;
+      transform: translateX(-50%);
 
-      @include breakpoint('tab-land') {
-        font-size: dvw(14px);
-      }
-
-      @include breakpoint('tiny-laptop') {
-        font-size: dvw(15px);
-      }
-
-      @include breakpoint('laptop') {
-        font-size: dvw(16px);
-      }
+      @include breakpoint('tab-land') { font-size: dvw(14px); }
+      @include breakpoint('tiny-laptop') { font-size: dvw(15px); }
+      @include breakpoint('laptop') { font-size: dvw(16px); }
     }
   }
 }
