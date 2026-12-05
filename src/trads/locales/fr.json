@@ -8,6 +8,10 @@
       {
         "path": "/cv",
         "label": "CV"
+      },
+      {
+        "path": "/settings",
+        "label": "Paramètres"
       }
     ]
   },
@@ -31,11 +35,11 @@
       "sections": [
         {
           "label": "Maquette & Assets",
-          "hours": "13h"
+          "hours": "14h"
         },
         {
           "label": "Site",
-          "hours": "21h"
+          "hours": "22h"
         },
         {
           "label": "Animations",
@@ -152,6 +156,29 @@
         "details": "Conception et déploiement d'applications web internes pour moderniser les outils des agents du MENESR.",
         "technos": "HTML, CSS, Javascript, PHP, SQL, MySQL",
         "dates": "2015 - 2017"
+      }
+    ]
+  },
+  "settings": {
+    "upSound": "Augmenter le volume",
+    "downSound": "Diminuer le volume",
+    "themeLabel": "Changer le<br />Thème Musical",
+    "musics": [
+      {
+        "slug": "lively-tavern",
+        "label": "Ambiance à la Taverne"
+      },
+      {
+        "slug": "tavern-chaos",
+        "label": "Chaos dans la Taverne"
+      },
+      {
+        "slug": "tavern-tales",
+        "label": "Conte de la Taverne"
+      },
+      {
+        "slug": "witcher-dance",
+        "label": "Danse de la Sorcière"
       }
     ]
   }

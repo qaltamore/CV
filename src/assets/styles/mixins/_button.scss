@@ -1,0 +1,18 @@
+@use '../variables/colors' as *;
+@use '../functions/units' as *;
+@use './breakpoints' as *;
+
+@mixin button {
+  padding: dvh(18px) dvw(48px);
+  background-image: url("@/assets/images/parchment-bg.jpg");
+  background-size: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
+
+  font-family: aclonica;
+  color: $red-dark;
+
+  @include breakpoint('mob-tab') {
+    padding: mtvh(12px) mtvw(16px);
+  }
+}

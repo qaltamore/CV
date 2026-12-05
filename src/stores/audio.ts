@@ -7,20 +7,39 @@ type AudioTrack = 'opening-door' | 'tavern-chaos' | 'lively-tavern' | 'tavern-ta
 export const useAudioStore = defineStore('audio', () => {
   let playingAudio: HTMLAudioElement = new Audio(getAudio('opening-door.mp3'))
   const isPlaying = ref(false)
+  const volume = ref(0.1)
+  const actualSlug = ref('')
 
   const changeTrack = (audioName: AudioTrack, loop: boolean = true): void => {
-    stopAudio()
-    playingAudio = new Audio(getAudio(`${audioName}.mp3`))
-    playAudio(loop)
+    if (audioName !== actualSlug.value) {
+      stopAudio()
+      playingAudio = new Audio(getAudio(`${audioName}.mp3`))
+      actualSlug.value = audioName
+      playAudio(loop)
+    }
   }
 
   const playAudio = (loop: boolean = true): void => {
-    playingAudio.volume = 0.1
+    playingAudio.volume = volume.value
     playingAudio.play().catch((err) => {
       console.warn('Audio didn\'t play : ', err)
     })
     playingAudio.loop = loop
     isPlaying.value = true
+  }
+
+  const upAudio = (): void => {
+    if (playingAudio.volume < 1) {
+      playingAudio.volume += 0.1
+      volume.value = playingAudio.volume
+    }
+  }
+
+  const lowerAudio = (): void => {
+    if (playingAudio.volume > 0) {
+      playingAudio.volume -= 0.1
+      volume.value = playingAudio.volume
+    }
   }
 
   const stopAudio = (): void => {
@@ -38,5 +57,5 @@ export const useAudioStore = defineStore('audio', () => {
     return isPlaying.value
   }
 
-  return { changeTrack, playAudio, stopAudio, toggleAudio, getState }
+  return { changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, lowerAudio, actualSlug }
 })

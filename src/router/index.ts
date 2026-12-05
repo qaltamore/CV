@@ -18,6 +18,12 @@ const router = createRouter({
       meta: { pageName: 'cv' }
     },
     {
+      path: '/settings',
+      name: 'settings',
+      component: () => import('@/views/SettingsView.vue'), // lazy load (only if visited)
+      meta: { pageName: 'settings' }
+    },
+    {
       path: '/experiences',
       name: 'experiences',
       component: () => import('@/views/ExperiencesView.vue'), // lazy load (only if visited)

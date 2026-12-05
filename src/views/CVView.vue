@@ -85,17 +85,7 @@ import CvBook from '@/components/cv/CvBook.vue'
   }
 
   &__button {
-    padding: dvh(18px) dvw(48px);
-    background-image: url("@images/parchment-bg.jpg");
-    background-size: cover;
-    border-radius: 10px;
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
-
-    color: $red-dark;
-
-    @include breakpoint('mob-tab') {
-      padding: mtvh(12px) mtvw(16px);
-    }
+    @include button;
 
     &--secondary {
       padding: dvh(9px) dvw(24px);

@@ -52,6 +52,7 @@ import ConstructLabel from '@/components/ConstructLabel.vue'
 
   /** CONTENT **/
   &__content {
+    min-height: 100dvh;
     padding-top: drem(80px);
 
     @include breakpoint('mob') {
