@@ -15,6 +15,12 @@
       }
     ]
   },
+  "loader": {
+    "text1": "Vous entendez du bruit, derrière la porte. Une... mélodie... entraînante ?",
+    "text2": "L'entendre pourrait vous provoquer des émotions. Peut-être préféreriez-vous lancer un sort de Silence.",
+    "btnSilence": "Lancer Silence",
+    "btnMusic": "Écouter"
+  },
   "home": {
     "intro": {
       "title": "Bienvenue",
@@ -39,11 +45,11 @@
         },
         {
           "label": "Site",
-          "hours": "22h"
+          "hours": "23h"
         },
         {
           "label": "Animations",
-          "hours": "5h"
+          "hours": "7h"
         },
         {
           "label": "Expériences",

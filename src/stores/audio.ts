@@ -6,9 +6,15 @@ type AudioTrack = 'opening-door' | 'tavern-chaos' | 'lively-tavern' | 'tavern-ta
 
 export const useAudioStore = defineStore('audio', () => {
   let playingAudio: HTMLAudioElement = new Audio(getAudio('opening-door.mp3'))
+  const audioAllowed = ref(false)
   const isPlaying = ref(false)
   const volume = ref(0.1)
   const actualSlug = ref('')
+
+  const authorizedAudio = (): void => {
+    console.log('test : ', audioAllowed.value)
+    audioAllowed.value = true
+  }
 
   const changeTrack = (audioName: AudioTrack, loop: boolean = true): void => {
     if (audioName !== actualSlug.value) {
@@ -57,5 +63,5 @@ export const useAudioStore = defineStore('audio', () => {
     return isPlaying.value
   }
 
-  return { changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, downAudio, actualSlug }
+  return { audioAllowed, authorizedAudio, changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, downAudio, actualSlug }
 })

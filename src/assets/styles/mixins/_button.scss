@@ -11,6 +11,7 @@
 
   font-family: aclonica;
   color: $red-dark;
+  text-align: center;
 
   @include breakpoint('mob-tab') {
     padding: mtvh(12px) mtvw(16px);

@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useLoaderStore } from '@/stores/loader'
 import { useAudioStore } from '@/stores/audio'
+import LoaderPopin from '@/components/loader/LoaderPopin.vue'
 
 // CONST
 const MINIMAL_WAIT = 1000 // minimal wait on the loader, even if we loaded all the images
@@ -15,6 +16,7 @@ const removeLoader = ref(false)
 const waitedEnough = ref(false)
 const waitingProgress = ref(0)
 const startDoorAnimation = ref(false)
+const popinDone = ref(false)
 
 // Start minimal wait interval
 onMounted(() => {
@@ -41,7 +43,11 @@ const getProgress = computed(() => {
 })
 
 const tockAnimation = computed(() => {
-  return !showLoader.value && !startDoorAnimation.value
+  return popinDone.value
+})
+
+const openPopin = computed(() => {
+  return !showLoader.value && !startDoorAnimation.value && !popinDone.value
 })
 
 // Open Door (start animation)
@@ -49,10 +55,14 @@ const openDoor = () => {
   if (tockAnimation.value) {
     startDoorAnimation.value = true
 
-    useAudioStore().playAudio(false)
-    setTimeout(() => {
-      useAudioStore().changeTrack('tavern-chaos')
-    }, 1500)
+    console.log(useAudioStore().audioAllowed)
+
+    if (useAudioStore().audioAllowed) {
+      useAudioStore().playAudio(false)
+      setTimeout(() => {
+        useAudioStore().changeTrack('tavern-chaos')
+      }, 1500)
+    }
 
     const interval = setInterval(() => {
       activeDoor.value++
@@ -62,6 +72,12 @@ const openDoor = () => {
       }
     }, DOORS_ANIMATION_SPEED)
   }
+}
+
+const setPopinDone = () => {
+  setTimeout(() => {
+    popinDone.value = true
+  }, 500)
 }
 </script>
 
@@ -75,6 +91,9 @@ const openDoor = () => {
               class="app-loader__img-door" :class="[`app-loader__img-door--${i}`, { active: activeDoor === i, animate: tockAnimation }]" />
     <!-- Progress Bar -->
     <div :style="{ width: `${getProgress}%` }" class="app-loader__progress-bar"></div>
+
+    <!-- RP Popin -->
+    <LoaderPopin :opened-popin="openPopin" @done="setPopinDone" />
 
     <!-- Tock Tock Tock -->
     <p v-for="tIdx of 3" :key="`tock-${tIdx}`"
