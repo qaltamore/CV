@@ -2,17 +2,16 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { getAudio } from '@/utils/assets.ts'
 
-type AudioTrack = 'opening-door' | 'tavern-chaos' | 'lively-tavern' | 'tavern-tales' | 'witcher-dance'
+type AudioTrack = 'tavern-chaos' | 'lively-tavern' | 'tavern-tales' | 'witcher-dance'
 
 export const useAudioStore = defineStore('audio', () => {
-  let playingAudio: HTMLAudioElement = new Audio(getAudio('opening-door.mp3'))
+  let playingAudio: HTMLAudioElement = new Audio(getAudio('tavern-chaos.mp3'))
   const audioAllowed = ref(false)
   const isPlaying = ref(false)
-  const volume = ref(0.1)
+  const volume = ref(0.01)
   const actualSlug = ref('')
 
   const authorizedAudio = (): void => {
-    console.log('test : ', audioAllowed.value)
     audioAllowed.value = true
   }
 
@@ -63,5 +62,5 @@ export const useAudioStore = defineStore('audio', () => {
     return isPlaying.value
   }
 
-  return { audioAllowed, authorizedAudio, changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, downAudio, actualSlug }
+  return { audioAllowed, authorizedAudio, changeTrack, playAudio, stopAudio, toggleAudio, getState, volume, upAudio, downAudio, setVolume, actualSlug }
 })

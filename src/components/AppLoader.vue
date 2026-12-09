@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { getAudio } from '@/utils/assets.ts'
 import { useLoaderStore } from '@/stores/loader'
 import { useAudioStore } from '@/stores/audio'
 import LoaderPopin from '@/components/loader/LoaderPopin.vue'
@@ -56,12 +57,13 @@ const openDoor = () => {
   if (tockAnimation.value) {
     startDoorAnimation.value = true
 
-    console.log(useAudioStore().audioAllowed)
-
     if (useAudioStore().audioAllowed) {
-      useAudioStore().playAudio(false)
+      startDoorAudio()
+
+      // Once the
       setTimeout(() => {
-        useAudioStore().changeTrack('tavern-chaos')
+        // slight leveling up audio
+        slightLevelUpAudio()
       }, 1500)
     }
 
@@ -75,15 +77,34 @@ const openDoor = () => {
   }
 }
 
+const startDoorAudio = () => {
+  const doorAudio: HTMLAudioElement = new Audio(getAudio('opening-door.mp3'))
+  doorAudio.volume = 0.1
+  doorAudio.play().catch((err) => {
+    console.warn('Opening door audio didn\'t play : ', err)
+  })
+  doorAudio.loop = false
+}
+
+// slight leveling up audio so it's not aggressive
+const slightLevelUpAudio = () => {
+  let tmpVolume = useAudioStore().volume
+  const interval = setInterval(() => {
+    if (tmpVolume <= 0.1) {
+      tmpVolume += 0.01
+      useAudioStore().setVolume(tmpVolume)
+    } else {
+      clearInterval(interval)
+    }
+  }, 50)
+}
+
+// Popin done when user clicks on one of the buttons
 const setPopinDone = () => {
-  // Let the click goes so we do not open the door while closing the popin
-  setTimeout(() => {
-    popinDone.value = true
-  }, 100)
-  // Let time to see the knocking animation
-  setTimeout(() => {
-    tockAnimationReady.value = true
-  }, 1000)
+  // Let the click goes, so we do not open the door while closing the popin
+  setTimeout(() => { popinDone.value = true }, 100)
+  // Let some time before we see the knocking animation
+  setTimeout(() => { tockAnimationReady.value = true }, 1000)
 }
 </script>
 

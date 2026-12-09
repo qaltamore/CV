@@ -30,6 +30,7 @@ const closePopin = () => {
 
 const unmuteWebsite = () => {
   useAudioStore().authorizedAudio() // Unmute
+  useAudioStore().changeTrack('tavern-chaos')
   closePopin()
 }
 
