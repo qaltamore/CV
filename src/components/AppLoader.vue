@@ -55,15 +55,18 @@ const openPopin = computed(() => {
 const openDoor = () => {
   if (tockAnimation.value) {
     startDoorAnimation.value = true
+    const audio = useAudioStore()
 
-    if (useAudioStore().audioAllowed) {
-      useAudioStore().startSound('opening-door')
+    if (audio.audioAllowed) {
+      audio.startSound('opening-door')
 
       // Once the
       setTimeout(() => {
         // slight leveling up audio
         slightLevelUpAudio()
       }, 1500)
+    } else {
+      audio.volume = 0.1
     }
 
     const interval = setInterval(() => {
@@ -78,11 +81,12 @@ const openDoor = () => {
 
 // slight leveling up audio so it's not aggressive
 const slightLevelUpAudio = () => {
-  let tmpVolume = useAudioStore().volume
+  const audio = useAudioStore()
+  let tmpVolume = audio.volume
   const interval = setInterval(() => {
     if (tmpVolume <= 0.1) {
       tmpVolume += 0.01
-      useAudioStore().setVolume(tmpVolume)
+      audio.setVolume(tmpVolume, 100)
     } else {
       clearInterval(interval)
     }

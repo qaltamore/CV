@@ -28,8 +28,8 @@
         "Mes salutations.",
         "Je suis flatté d’avoir sollicité votre attention, et j’espère que votre parcours sur ce site sera plaisant.<br />Vous pourrez retrouver <strong>différentes sections</strong> à l’aide du <strong>menu burger</strong> (en haut à droite).",
         "Je suis un <strong>Développeur Front VueJS</strong> et je ne suis pas Designer, loin de là. Aussi ce site n’est pas forcément le plus exceptionnel que vous croiserez, mais il est <strong>fait de ma main</strong>, de la maquette au développement, en passant par les animations.",
-        "Si la musique vous dérange, n'hésitez pas à la mute. Vous pouvez aussi changer la piste jouée, mais je vous laisse découvrir comment !",
-        "Pour vous donner une idée du temps approximatif consacré à ce dernier, je vous invite à regarder <strong>les temps inscrits sur votre droite</strong>."
+        "Si la musique vous dérange, n'hésitez pas à la mute. Vous pouvez aussi changer la piste jouée et gérer le volume via les paramètres.",
+        "Pour vous donner une idée du temps approximatif consacré à ce dernier, je vous invite à regarder <strong>les temps inscrits ci-après</strong>."
       ],
       "content2": [
         "Tous les éléments sont <strong>à votre disposition</strong> si vous le souhaitez. (Figma et Git notamment)<br />N’hésitez pas à me demander les ressources si vous ne les avez pas déjà.",
@@ -87,16 +87,19 @@
       "title": "Coordonnées",
       "content": [
         {
+          "type": "tel",
           "icon": "icons/phone.svg",
           "alt": "image de téléphone",
           "text": "06.09.42.51.33"
         },
         {
+          "type": "mail",
           "icon": "icons/mail.svg",
           "alt": "image de mail",
           "text": "altamore.quentin@gmail.com"
         },
         {
+          "type": "location",
           "icon": "icons/location.svg",
           "alt": "image de pin",
           "text": "Carignan-de-Bordeaux - 33360"

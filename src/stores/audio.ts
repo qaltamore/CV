@@ -6,6 +6,7 @@ type AudioTrack = 'tavern-chaos' | 'lively-tavern' | 'tavern-tales' | 'witcher-d
 
 export const useAudioStore = defineStore('audio', () => {
   let playingAudio: HTMLAudioElement = new Audio(getAudio('tavern-chaos.mp3'))
+  playingAudio.volume = 0.1 // default volume
   const audioAllowed = ref(false)
   const isPlaying = ref(false)
   const audioVolume = ref(0.01)
@@ -41,10 +42,11 @@ export const useAudioStore = defineStore('audio', () => {
     if (playingAudio.volume > 0) setVolume(audioVolume.value - 0.1)
   }
 
-  const setVolume = (value: number): void => {
+  const setVolume = (value: number, precision: number = 10): void => {
     const clamped = Math.min(1, Math.max(0, value)) // between 0 and 1
-    audioVolume.value = Math.round(clamped * 10) / 10 // round 0.1 to avoid 0.9999 and things like that
+    audioVolume.value = Math.round(clamped * precision) / precision // round 0.1 to avoid 0.9999 and things like that
     playingAudio.volume = audioVolume.value
+    console.log('volume', audioVolume.value)
   }
 
   const stopAudio = (): void => {
