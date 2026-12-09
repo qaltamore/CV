@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useNavStore } from '@/stores/nav.ts'
 import HomeView from '@/views/HomeView.vue'
+import CVView from '@/views/CVView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,7 +15,7 @@ const router = createRouter({
     {
       path: '/cv',
       name: 'cv',
-      component: () => import('@/views/CVView.vue'), // lazy load (only if visited)
+      component: CVView,
       meta: { pageName: 'cv' }
     },
     {
