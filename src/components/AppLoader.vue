@@ -17,6 +17,7 @@ const waitedEnough = ref(false)
 const waitingProgress = ref(0)
 const startDoorAnimation = ref(false)
 const popinDone = ref(false)
+const tockAnimationReady = ref(false)
 
 // Start minimal wait interval
 onMounted(() => {
@@ -43,7 +44,7 @@ const getProgress = computed(() => {
 })
 
 const tockAnimation = computed(() => {
-  return popinDone.value
+  return tockAnimationReady.value
 })
 
 const openPopin = computed(() => {
@@ -75,9 +76,14 @@ const openDoor = () => {
 }
 
 const setPopinDone = () => {
+  // Let the click goes so we do not open the door while closing the popin
   setTimeout(() => {
     popinDone.value = true
-  }, 500)
+  }, 100)
+  // Let time to see the knocking animation
+  setTimeout(() => {
+    tockAnimationReady.value = true
+  }, 1000)
 }
 </script>
 
