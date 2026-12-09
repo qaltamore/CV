@@ -75,6 +75,13 @@ export const useAudioStore = defineStore('audio', () => {
     }
   }
 
+  // check if we can play with the volume (not for iOS/Safari)
+  const volumeSupported = ((): boolean => {
+    const testAudio = new Audio()
+    testAudio.volume = 0.5
+    return testAudio.volume === 0.5
+  })
+
   return {
     changeTrack,
     playAudio, stopAudio, toggleAudio,
@@ -82,6 +89,7 @@ export const useAudioStore = defineStore('audio', () => {
     volume: audioVolume,
     upAudio, downAudio, setVolume,
     audioAllowed, authorizedAudio,
-    startSound
+    startSound,
+    volumeSupported
   }
 })

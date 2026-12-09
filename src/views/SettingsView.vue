@@ -5,7 +5,7 @@ import { useAudioStore } from '@/stores/audio'
 <!-- HTML -->
 <template>
   <section class="settings">
-    <div class="settings__update-sound-wrapper">
+    <div v-if="useAudioStore().volumeSupported()" class="settings__update-sound-wrapper">
       <div class="settings__sound-info">
         <div v-for="i of 10" :key="`sound-${i}`" class="settings__sound-info__item" :class="[`settings__sound-info__item--${i}`, { 'active': (i / 10) <= useAudioStore().volume }]"></div>
       </div>
