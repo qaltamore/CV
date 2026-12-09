@@ -10,7 +10,7 @@ import ConstructLabel from '@/components/ConstructLabel.vue'
 <template>
   <section class="app">
     <!-- In Construction Label -->
-    <ConstructLabel />
+    <!-- <ConstructLabel /> -->
 
     <!-- Loader -->
     <AppLoader />

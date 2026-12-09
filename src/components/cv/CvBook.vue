@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import env from '@/utils/detectEnv.ts'
 import AppImage from '@/components/AppImage.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import type { Swiper as SwiperType } from 'swiper/types'
-import { Navigation } from 'swiper/modules'
+import { Navigation, EffectFade } from 'swiper/modules'
 import 'swiper/css'
+import 'swiper/css/effect-fade'
+import {useAudioStore} from "@/stores/audio.ts";
 
 const { tm } = useI18n()
-const modules = [Navigation]
+const modules = [Navigation, EffectFade]
 const navigation = {
   prevEl: '.cv-book__arrow--prev',
   nextEl: '.cv-book__arrow--next'
@@ -21,13 +23,25 @@ const experiences = computed(() => {
   return Array.isArray(list) ? list : []
 })
 
-const getSpaceBetweenSlides = computed(() => {
-  return env.isDesk ? window.innerWidth / 24 : 100
-})
-
 const onSlideChange = (swiper: SwiperType): void => {
+  useAudioStore().startSound('page-turn')
   paginationIndex.value = swiper.activeIndex
 }
+
+const slidesPerView = computed(() => {
+  return env.isMob ? 1 : 2
+})
+
+const spreads = computed(() => {
+  const result = []
+  for (let i = 0; i < experiences.value.length; i += slidesPerView.value) {
+    result.push(experiences.value.slice(i, i + slidesPerView.value))
+  }
+  return result
+})
+
+// In case we switch between portrait and landscape
+watch(slidesPerView, () => { paginationIndex.value = 0 })
 </script>
 
 <!-- HTML -->
@@ -35,9 +49,9 @@ const onSlideChange = (swiper: SwiperType): void => {
   <section class="cv-book">
     <!-- Pagination -->
     <div class="cv-book__pagination">
-      <div v-for="(_, pIndex) of experiences" :key="`page-${pIndex}`" class="cv-book__pagination__item">
+      <div v-for="(_, pIndex) of spreads" :key="`page-${pIndex}`" class="cv-book__pagination__item">
         <div class="cv-book__pagination__item__bullet" :class="{ 'active': pIndex <= paginationIndex }"></div>
-        <div v-if="pIndex < experiences.length - 1" class="cv-book__pagination__item__line"></div>
+        <div v-if="pIndex < spreads.length - 1" class="cv-book__pagination__item__line"></div>
       </div>
     </div>
 
@@ -46,19 +60,24 @@ const onSlideChange = (swiper: SwiperType): void => {
 
     <!-- Experiences Slider -->
     <swiper
+      :key="slidesPerView"
       class="cv-book__swiper"
-      :slides-per-view="$env.isMob ? 1 : 2"
-      :space-between="getSpaceBetweenSlides"
-      @slide-change="onSlideChange"
+      :slides-per-view="1"
+      :allow-touch-move="false"
       :modules="modules"
+      effect="fade"
+      :fade-effect="{ crossFade: true }"
       :navigation="navigation"
+      @slide-change="onSlideChange"
     >
-      <swiper-slide v-for="(experience, eIndex) in experiences" :key="`slide-${eIndex}`" class="cv-book__experience">
-        <h2 v-html="experience.title" class="cv-book__experience__title" />
-        <h4 v-html="`${experience.compagny} - ${experience.type}`" class="cv-book__experience__compagny" />
-        <p v-html="experience.details" class="cv-book__experience__details" />
-        <p class="cv-book__experience__technos"><strong>Technos :</strong> {{ experience.technos }}</p>
-        <p v-html="experience.dates" class="cv-book__experience__dates" />
+      <swiper-slide v-for="(spread, sIndex) in spreads" :key="`spread-${sIndex}`" class="cv-book__spread">
+        <div v-for="(experience, eIndex) in spread" :key="`exp-${sIndex}-${eIndex}`" class="cv-book__experience">
+          <h2 v-html="experience.title" class="cv-book__experience__title" />
+          <h4 v-html="`${experience.compagny} - ${experience.type}`" class="cv-book__experience__compagny" />
+          <p v-html="experience.details" class="cv-book__experience__details" />
+          <p class="cv-book__experience__technos"><strong>Technos :</strong> {{ experience.technos }}</p>
+          <p v-html="experience.dates" class="cv-book__experience__dates" />
+        </div>
       </swiper-slide>
 
       <template #container-end>
@@ -206,12 +225,30 @@ $bullet-color: #fff;
     @include breakpoint('tab-land') { width: dvw(550px); }
     @include breakpoint('tiny-laptop') { width: dvw(530px); }
     @include breakpoint('laptop') { width: dvw(520px); }
+
+    & :deep(.swiper-slide-active) {
+      transition-delay: .4s; // Let some time before new active slide comes in
+    }
   }
 
   /** SWIPER - Slide **/
+  &__spread {
+    display: flex;
+    gap: dvw(60px);
+
+    @include breakpoint('mob') { gap: 0; }
+    @include breakpoint('tab') { gap: tvw(60px); }
+  }
+
   &__experience {
     position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: dvw(220px);
     padding-left: dvw(4px);
+
+    @include breakpoint('mob') { max-width: initial; }
+    @include breakpoint('tab') { max-width: tvw(280px); }
 
     @include breakpoint('tab-land') { padding-left: dvw(32px); }
     @include breakpoint('tiny-laptop') { padding-left: dvw(14px); }

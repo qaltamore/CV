@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { getAudio } from '@/utils/assets.ts'
 import { useLoaderStore } from '@/stores/loader'
 import { useAudioStore } from '@/stores/audio'
 import LoaderPopin from '@/components/loader/LoaderPopin.vue'
@@ -58,7 +57,7 @@ const openDoor = () => {
     startDoorAnimation.value = true
 
     if (useAudioStore().audioAllowed) {
-      startDoorAudio()
+      useAudioStore().startSound('opening-door')
 
       // Once the
       setTimeout(() => {
@@ -75,15 +74,6 @@ const openDoor = () => {
       }
     }, DOORS_ANIMATION_SPEED)
   }
-}
-
-const startDoorAudio = () => {
-  const doorAudio: HTMLAudioElement = new Audio(getAudio('opening-door.mp3'))
-  doorAudio.volume = 0.1
-  doorAudio.play().catch((err) => {
-    console.warn('Opening door audio didn\'t play : ', err)
-  })
-  doorAudio.loop = false
 }
 
 // slight leveling up audio so it's not aggressive
