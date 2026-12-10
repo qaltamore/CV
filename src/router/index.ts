@@ -9,26 +9,22 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
-      meta: { pageName: 'Accueil' }
+      component: HomeView
     },
     {
       path: '/cv',
       name: 'cv',
-      component: CVView,
-      meta: { pageName: 'cv' }
+      component: CVView
     },
     {
       path: '/settings',
       name: 'settings',
-      component: () => import('@/views/SettingsView.vue'), // lazy load (only if visited)
-      meta: { pageName: 'settings' }
+      component: () => import('@/views/SettingsView.vue') // lazy load (only if visited)
     },
     {
       path: '/experiences',
       name: 'experiences',
-      component: () => import('@/views/ExperiencesView.vue'), // lazy load (only if visited)
-      meta: { pageName: 'Expériences' }
+      component: () => import('@/views/ExperiencesView.vue') // lazy load (only if visited)
     }
   ],
   scrollBehavior() {
@@ -37,8 +33,7 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  const navStore = useNavStore()
-  navStore.pageName = to.meta.pageName as string
+  useNavStore().pageSlug = to.name as string
 })
 
 export default router
