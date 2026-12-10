@@ -5,7 +5,7 @@ import { useAudioStore } from '@/stores/audio'
 <!-- HTML -->
 <template>
   <section class="settings">
-    <div v-if="useAudioStore().volumeSupported()" class="settings__update-sound-wrapper">
+    <div v-if="!$env.isIOS" class="settings__update-sound-wrapper">
       <div class="settings__sound-info">
         <div v-for="i of 10" :key="`sound-${i}`" class="settings__sound-info__item" :class="[`settings__sound-info__item--${i}`, { 'active': (i / 10) <= useAudioStore().volume }]"></div>
       </div>
@@ -14,7 +14,7 @@ import { useAudioStore } from '@/stores/audio'
       <h4 class="settings__cta" @click="useAudioStore().downAudio()">{{ $t('settings.downSound') }}</h4>
     </div>
 
-    <h2 class="settings__label" v-html="$t('settings.themeLabel')" />
+    <h2 class="settings__label">{{ $t('settings.themeLabel') }}</h2>
     <div class="settings__update-music-wrapper">
       <h4 v-for="(music, mIndex) in $tm('settings.musics')" :key="`music-${mIndex}`"
           class="settings__cta" :class="{ 'active': music.slug === useAudioStore().actualSlug }"
@@ -34,10 +34,11 @@ $case-color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: dvw(30px);
+  gap: dvh(30px);
 
   @include breakpoint('mob-tab') {
     padding: mtvh(32px) mtvw(20px);
+    gap: mtvh(16px);
   }
 
   &__update-sound-wrapper {
@@ -49,7 +50,7 @@ $case-color: #fff;
     @include breakpoint('mob-tab') {
       gap: mtvh(16px);
       width: 100%;
-      margin-bottom: mtvh(56px);
+      margin-bottom: mtvh(40px);
     }
   }
 
@@ -97,6 +98,7 @@ $case-color: #fff;
   &__label {
     color: #fff;
     text-align: center;
+    white-space: pre-line;
   }
 
   &__cta {

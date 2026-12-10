@@ -29,8 +29,10 @@ const closePopin = () => {
 }
 
 const unmuteWebsite = () => {
-  useAudioStore().authorizedAudio() // Unmute
-  useAudioStore().changeTrack('tavern-chaos')
+  const audio = useAudioStore()
+  audio.authorizedAudio() // Unmute
+  audio.setVolume(0.01, 100)
+  audio.playAudio()
   closePopin()
 }
 

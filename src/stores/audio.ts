@@ -6,11 +6,11 @@ type AudioTrack = 'tavern-chaos' | 'lively-tavern' | 'tavern-tales' | 'witcher-d
 
 export const useAudioStore = defineStore('audio', () => {
   let playingAudio: HTMLAudioElement = new Audio(getAudio('tavern-chaos.mp3'))
-  playingAudio.volume = 0.1 // default volume
+  const audioVolume = ref(0.1)
+  playingAudio.volume = audioVolume.value // default volume
   const audioAllowed = ref(false)
   const isPlaying = ref(false)
-  const audioVolume = ref(0.01)
-  const actualSlug = ref('')
+  const actualSlug = ref('tavern-chaos')
 
   const authorizedAudio = (): void => {
     audioAllowed.value = true
@@ -35,18 +35,17 @@ export const useAudioStore = defineStore('audio', () => {
   }
 
   const upAudio = (): void => {
-    if (playingAudio.volume < 1) setVolume(audioVolume.value + 0.1)
+    if (audioVolume.value < 1) setVolume(audioVolume.value + 0.1)
   }
 
   const downAudio = (): void => {
-    if (playingAudio.volume > 0) setVolume(audioVolume.value - 0.1)
+    if (audioVolume.value > 0) setVolume(audioVolume.value - 0.1)
   }
 
   const setVolume = (value: number, precision: number = 10): void => {
     const clamped = Math.min(1, Math.max(0, value)) // between 0 and 1
     audioVolume.value = Math.round(clamped * precision) / precision // round 0.1 to avoid 0.9999 and things like that
     playingAudio.volume = audioVolume.value
-    console.log('volume', audioVolume.value)
   }
 
   const stopAudio = (): void => {
@@ -75,13 +74,6 @@ export const useAudioStore = defineStore('audio', () => {
     }
   }
 
-  // check if we can play with the volume (not for iOS/Safari)
-  const volumeSupported = ((): boolean => {
-    const testAudio = new Audio()
-    testAudio.volume = 0.5
-    return testAudio.volume === 0.5
-  })
-
   return {
     changeTrack,
     playAudio, stopAudio, toggleAudio,
@@ -89,7 +81,6 @@ export const useAudioStore = defineStore('audio', () => {
     volume: audioVolume,
     upAudio, downAudio, setVolume,
     audioAllowed, authorizedAudio,
-    startSound,
-    volumeSupported
+    startSound
   }
 })

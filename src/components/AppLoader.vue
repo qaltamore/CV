@@ -65,8 +65,6 @@ const openDoor = () => {
         // slight leveling up audio
         slightLevelUpAudio()
       }, 1500)
-    } else {
-      audio.volume = 0.1
     }
 
     const interval = setInterval(() => {

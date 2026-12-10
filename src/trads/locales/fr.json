@@ -45,7 +45,7 @@
         },
         {
           "label": "Site",
-          "hours": "23h"
+          "hours": "24h"
         },
         {
           "label": "Animations",
@@ -171,7 +171,7 @@
   "settings": {
     "upSound": "Augmenter le volume",
     "downSound": "Diminuer le volume",
-    "themeLabel": "Changer le<br />Thème Musical",
+    "themeLabel": "Changer le\nThème Musical",
     "musics": [
       {
         "slug": "lively-tavern",

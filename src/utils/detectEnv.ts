@@ -7,13 +7,15 @@ export type Env = {
   isTab: boolean
   isDesk: boolean
   type: EnvType
+  isIOS: boolean
 }
 
 const env: Env = reactive({
   isMob: false,
   isTab: false,
   isDesk: false,
-  type: 'desk' as EnvType
+  type: 'desk' as EnvType,
+  isIOS: false
 })
 
 // Update env detection
@@ -28,6 +30,10 @@ const updateEnv = (): void => {
 // is Mobile matching ?
 const mobileQuery: MediaQueryList = window.matchMedia('(max-width: 767px)')
 const desktopQuery: MediaQueryList = window.matchMedia('(min-width: 1024px)')
+
+// is iOS/Safari ?
+env.isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 // Init
 updateEnv()
