@@ -75,9 +75,16 @@ import AppImage from '@/components/AppImage.vue'
     border-radius: 20px;
   }
 
+  // texts over background images (feather & hourglass)
+  & h3, & h4, & p {
+    position: relative;
+    z-index: 1;
+  }
+
   // Transparent img background in the divs (Feather & Hourglass)
   &__img-bg-block {
     position: absolute;
+    z-index: 0;
     left: 50%;
     transform: translateX(-50%);
 
